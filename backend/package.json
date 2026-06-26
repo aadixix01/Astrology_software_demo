@@ -1,0 +1,45 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Music Player Backend",
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "bin": "dist/server.js",
+  "scripts": {
+    "dev": "nodemon dist/server.js",
+    "build": "npm run build:ts",
+    "build:ts": "tsc",
+    "pkg:win": "pkg . --targets node22-win-x64 --output ../src-tauri/binaries/backend-x86_64-pc-windows-msvc.exe",
+    "pkg:linux": "pkg . --targets node22-linux-x64 --output ../src-tauri/binaries/backend-x86_64-unknown-linux-gnu",
+    "pkg:mac": "pkg . --targets node22-macos-x64 --output ../src-tauri/binaries/backend-x86_64-apple-darwin",
+    "build:all": "npm run build && npm run pkg:win && npm run pkg:linux && npm run pkg:mac",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@swisseph/node": "^1.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "get-port": "^7.2.0",
+    "morgan": "^1.11.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^22.x",
+    "@yao-pkg/pkg": "^6.20.0",
+    "nodemon": "^3.1.0",
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.2"
+  },
+  "pkg": {
+    "scripts": "dist/**/*.js",
+    "assets": [
+      ".env"
+    ],
+    "targets": [
+      "node22-win-x64"
+    ]
+  }
+}
